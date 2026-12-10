@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAN STORE SETTING | Premium iOS Device-Only Settings Generator (iPhone 7 – 18 Pro Max)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#030712',
+              900: '#060F24',
+              800: '#0B1938',
+              700: '#122654',
+            },
+            shan: {
+              cyan: '#00E5FF',
+              blue: '#2563EB',
+              gold: '#F59E0B',
+              goldLight: '#FCD34D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #030712;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Ultra-Premium Dark Blue & Cyan/Gold Cyber Grid */
+    .bg-shan-grid {
+      background-image: 
+        radial-gradient(circle at 15% 0%, rgba(0, 229, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 75% 90%, rgba(37, 99, 235, 0.18) 0%, transparent 50%),
+        linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(8, 19, 43, 0.80);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.20);
+      box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-gold-border {
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.15);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030712;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A8A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00E5FF;
+    }
+
+    /* Realistic Titanium iPhone Mockup Frame */
+    .iphone-chassis {
+      box-shadow: 
+        0 0 0 2px #334155,
+        0 0 0 5px #090D16,
+        0 0 0 6px rgba(0, 229, 255, 0.25),
+        0 28px 65px -12px rgba(0, 229, 255, 0.28);
+    }
+
+    /* Custom Slider Bar Inside iPhone Preview */
+    .ios-slider-track {
+      background: linear-gradient(90deg, #00E5FF var(--val, 90%), #1E293B var(--val, 90%));
+    }
+  </style>
+</head>
+<body class="bg-shan-grid min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="w-full bg-navy-900/90 border-b border-cyan-500/20 backdrop-blur-xl sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- SHAN STORE SETTING Brand Logo -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-amber-500 p-[1.5px] shadow-lg shadow-cyan-500/25 shrink-0">
+          <div class="w-full h-full rounded-[14px] bg-navy-950 flex items-center justify-center">
+            <svg class="w-6 h-6 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-black tracking-wide bg-gradient-to-r from-white via-cyan-200 to-amber-300 bg-clip-text text-transparent">
+              SHAN STORE SETTING
+            </h1>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/40 uppercase tracking-wider">
+              VIP PRO EDITION
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium">iPhone 7 – 18 Pro Max • Direct iOS System Settings Generator</p>
+        </div>
+      </div>
+
+      <!-- Status Pills -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/35 text-emerald-300 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          100% Fair Play • ගේම් සෙටින් නැත
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold">
+          No Login Key Required
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- Hero Banner -->
+    <div class="glass-panel glass-gold-border rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-64 h-64 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute left-1/3 -bottom-20 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="space-y-2 max-w-3xl relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-950/90 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+          <span>★ SHAN STORE OFFICIAL iOS CALIBRATOR</span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Ultra-Precision iPhone System Settings File Generator
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          ගේම් එක ඇතුලේ කිසිදු සැකසුමක් වෙනස් නොකර (<strong class="text-cyan-300">Zero In-Game Settings</strong>), ඔබගේ iPhone මාදිලියේ Screen Size, Chipset සහ Touch Digitizer එකට හරියටම ගැළපෙන <strong class="text-amber-300">Touch Accommodations, AssistiveTouch, Switch Control &amp; Display</strong> සැකසුම් ෆයිල් එකක් ලෙස Download කරගන්න.
+        </p>
+      </div>
+
+      <div class="shrink-0 flex flex-wrap sm:flex-nowrap items-center gap-2.5 relative z-10 w-full lg:w-auto">
+        <button type="button" onclick="downloadSettingsFile('txt')" class="flex-1 sm:flex-initial px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/30 transition cursor-pointer flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Download Settings File</span>
+        </button>
+        <button type="button" onclick="scrollToExport()" class="px-4 py-3.5 rounded-2xl bg-navy-950/90 hover:bg-navy-800 border border-amber-400/40 text-amber-300 font-bold text-xs sm:text-sm transition cursor-pointer">
+          .mobileconfig
+        </button>
+      </div>
+    </div>
+
+    <!-- 2-Column Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 Cols): Device Selection, Detailed Settings Breakdown & Export -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- CARD 1: iPhone Model Selector & Hardware Telemetry -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-500/25 to-blue-600/25 border border-cyan-400/40 text-cyan-300 font-extrabold text-xs flex items-center justify-center">01</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white">Select Your iPhone Model</h3>
+                <p class="text-xs text-slate-400">iPhone 7 සිට iPhone 18 Pro Max දක්වා ඔබගේ පෝන් එක තෝරන්න</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-amber-500/10 text-amber-300 text-[11px] font-mono font-bold border border-amber-400/30">
+              42 IPHONE MODELS
+            </span>
+          </div>
+
+          <!-- Series Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="series-filters">
+            <button type="button" onclick="filterSeries('ALL', this)" class="series-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-400 text-navy-950 shadow-sm transition cursor-pointer">All Models</button>
+            <button type="button" onclick="filterSeries('LEGACY', this)" class="series-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/90 text-slate-300 hover:text-white border border-blue-500/25 transition cursor-pointer">iPhone 7 – XS Max</button>
+            <button type="button" onclick="filterSeries('11_13', this)" class="series-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/90 text-slate-300 hover:text-white border border-blue-500/25 transition cursor-pointer">11 – 13 Series</button>
+            <button type="button" onclick="filterSeries('14_16', this)" class="series-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/90 text-slate-300 hover:text-white border border-blue-500/25 transition cursor-pointer">14 – 16 Series</button>
+            <button type="button" onclick="filterSeries('17_18', this)" class="series-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/90 text-slate-300 hover:text-white border border-blue-500/25 transition cursor-pointer">17 – 18 Pro Max</button>
+          </div>
+
+          <!-- Quick Search + Dropdown + Profile Select -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+            <div class="sm:col-span-4">
+              <label for="model-search" class="block text-xs font-bold text-slate-300 mb-1.5">
+                Quick Search (සොයන්න)
+              </label>
+              <div class="relative">
+                <input id="model-search" type="text" oninput="handleSearchModel(this.value)" placeholder="e.g. 13 Pro, 15, 18..." class="w-full pl-9 pr-3 py-3 rounded-2xl bg-navy-950 border border-blue-500/35 focus:border-cyan-400 text-white text-xs sm:text-sm outline-none transition" />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </div>
+            </div>
+
+            <div class="sm:col-span-4">
+              <label for="iphone-model-select" class="block text-xs font-bold text-cyan-300 mb-1.5">
+                iPhone Model (පෝන් මාදිලිය)
+              </label>
+              <select id="iphone-model-select" onchange="generateShanStoreSettings()" class="w-full px-3.5 py-3 rounded-2xl bg-navy-950 border border-cyan-400/50 focus:border-cyan-300 focus:ring-2 focus:ring-cyan-400/20 text-white text-xs sm:text-sm font-semibold outline-none cursor-pointer transition">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="sm:col-span-4">
+              <label for="optimization-profile" class="block text-xs font-bold text-amber-300 mb-1.5">
+                Calibration Mode (ප්‍රකාරය)
+              </label>
+              <select id="optimization-profile" onchange="generateShanStoreSettings()" class="w-full px-3.5 py-3 rounded-2xl bg-navy-950 border border-amber-400/40 focus:border-amber-300 focus:ring-2 focus:ring-amber-400/20 text-white text-xs sm:text-sm font-semibold outline-none cursor-pointer transition">
+                <option value="shan_ultra">SHAN Ultra Smooth (Pro Touch)</option>
+                <option value="zero_delay">Zero Touch Latency (Fast Swipe)</option>
+                <option value="thermal_shield">Thermal Shield (Anti-Heat &amp; Lag)</option>
+                <option value="esports_stable">Stable Frame Pacing (60/120Hz)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4 Hardware Spec Telemetry Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <div class="p-3 rounded-2xl bg-navy-950/95 border border-blue-500/25">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Chipset</p>
+              <p id="spec-chip" class="text-xs sm:text-sm font-bold text-cyan-300 font-mono mt-0.5 truncate">A20 Pro (2nm)</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-navy-950/95 border border-blue-500/25">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Display Hz</p>
+              <p id="spec-hz" class="text-xs sm:text-sm font-bold text-emerald-400 font-mono mt-0.5">120Hz ProMotion</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-navy-950/95 border border-blue-500/25">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Touch Sampling</p>
+              <p id="spec-touch" class="text-xs sm:text-sm font-bold text-amber-300 font-mono mt-0.5">300Hz Native</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-navy-950/95 border border-blue-500/25">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Screen Size</p>
+              <p id="spec-screen" class="text-xs sm:text-sm font-bold text-blue-300 font-mono mt-0.5">6.9" Super Retina</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: SHAN STORE Settings File Generator & Download -->
+        <div id="export-section" class="glass-panel glass-gold-border rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-extrabold text-xs flex items-center justify-center">02</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white">SHAN STORE Settings File Export</h3>
+                <p class="text-xs text-slate-400">ඔබගේ iPhone එකට සැකසූ Configuration File එක Download කරගන්න</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-mono font-bold">
+              READY TO DOWNLOAD
+            </span>
+          </div>
+
+          <!-- Live File Content Preview Box -->
+          <div class="rounded-2xl bg-navy-950 border border-cyan-500/30 overflow-hidden">
+            <div class="px-4 py-2.5 bg-navy-900 border-b border-cyan-500/20 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2 font-mono text-amber-300 truncate">
+                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span id="preview-filename" class="truncate">SHAN_STORE_iPhone_18_Pro_Max_iOS_Settings.txt</span>
+              </div>
+              <span class="text-[10px] font-mono text-cyan-400 shrink-0 ml-2">SHAN VERIFIED</span>
+            </div>
+            <pre id="raw-file-preview" class="p-4 text-[11px] sm:text-xs font-mono text-slate-300 overflow-x-auto max-h-52 leading-relaxed"></pre>
+          </div>
+
+          <!-- Download & Copy Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="downloadSettingsFile('txt')" class="py-3.5 px-5 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-blue-700 hover:from-cyan-400 hover:to-blue-600 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span>Download Settings File (.TXT)</span>
+            </button>
+
+            <button type="button" onclick="downloadSettingsFile('mobileconfig')" class="py-3.5 px-5 rounded-2xl bg-navy-950 hover:bg-amber-500/10 border border-amber-400/50 hover:border-amber-300 text-amber-300 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span>Download Apple Profile (.mobileconfig)</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="copySettingsText()" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+            <span>Copy All SHAN STORE Settings to Clipboard</span>
+          </button>
+        </div>
+
+        <!-- CARD 3: Deep iOS System Settings Breakdown (Categorized) -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-extrabold text-xs flex items-center justify-center">03</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white">Complete iOS System Calibration Breakdown</h3>
+                <p class="text-xs text-slate-400">දුරකථනයේ Settings App එකට ඇතුළත් කළ යුතු සවිස්තරාත්මක අගයන්</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Tabs for Breakdown -->
+          <div class="flex flex-wrap gap-1.5 border-b border-blue-500/20 pb-3">
+            <button type="button" onclick="filterSettingsCategory('ALL', this)" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition cursor-pointer">All Categories (15)</button>
+            <button type="button" onclick="filterSettingsCategory('TOUCH', this)" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/90 text-slate-300 hover:text-white border border-blue-500/20 transition cursor-pointer">Touch &amp; Assistive</button>
+            <button type="button" onclick="filterSettingsCategory('SWITCH', this)" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/90 text-slate-300 hover:text-white border border-blue-500/20 transition cursor-pointer">Switch Control</button>
+            <button type="button" onclick="filterSettingsCategory('DISPLAY', this)" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-950/90 text-slate-300 hover:text-white border border-blue-500/20 transition cursor-pointer">Display &amp; System</button>
+          </div>
+
+          <!-- Settings Cards List -->
+          <div id="generated-settings-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Installation Guide -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-950/80 to-navy-950 border border-amber-400/30 space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>SHAN STORE Installation Guide (භාවිතා කරන ආකාරය)</span>
+            </h4>
+            <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+              <li><strong class="text-white">Download .TXT File:</strong> ඔබගේ iPhone එකේ <span class="text-cyan-300 font-semibold">Files App</span> එකෙන් ෆයිල් එක Open කර, එහි ඇති Touch, AssistiveTouch, Switch Control සහ Display අගයන් දුරකථනයේ Settings App එකට යොදන්න.</li>
+              <li><strong class="text-white">Download .mobileconfig:</strong> Safari හරහා Download කර <span class="text-amber-300 font-semibold">Settings &gt; General &gt; VPN &amp; Device Management</span> වෙත ගොස් SHAN STORE Profile එක Install කරන්න.</li>
+              <li><strong class="text-emerald-300">100% Fair Play:</strong> ගේම් එක ඇතුළත කිසිදු සැකසුමක් වෙනස් නොකරන්න.</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (5 Cols): Interactive Live iPhone Settings Preview -->
+      <div class="lg:col-span-5 lg:sticky lg:top-20 flex flex-col items-center">
+        <div class="w-full max-w-[385px] mx-auto">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              SHAN STORE Live Preview
+            </span>
+            <span id="preview-ios-ver" class="text-[11px] font-mono text-amber-300 font-semibold">iOS 20.2</span>
+          </div>
+
+          <!-- Realistic iPhone Mockup -->
+          <div class="iphone-chassis rounded-[48px] bg-[#050B18] p-3.5 relative overflow-hidden">
+            <!-- Dynamic Island / Notch / Classic Top -->
+            <div id="iphone-notch" class="w-28 h-6 bg-black rounded-full mx-auto mb-3 flex items-center justify-end px-2.5 border border-slate-800">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-950 border border-cyan-500/40"></span>
+            </div>
+
+            <!-- iOS Status Bar -->
+            <div class="flex items-center justify-between px-3 text-[11px] font-bold text-slate-300 mb-3">
+              <span>9:41</span>
+              <span id="preview-model-pill" class="text-[10px] font-mono text-cyan-300 bg-cyan-500/15 px-2.5 py-0.5 rounded-full border border-cyan-400/30 truncate max-w-[170px]">
+                iPhone 18 Pro Max
+              </span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] text-emerald-400">5G</span>
+                <div class="w-5 h-2.5 border border-slate-400 rounded-sm p-0.5 flex items-center">
+                  <div class="w-full h-full bg-emerald-400 rounded-[1px]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- iOS Settings Screen Content -->
+            <div class="bg-[#091329] rounded-[32px] p-4 border border-cyan-500/25 space-y-3">
+              <!-- SHAN STORE Header inside Phone -->
+              <div class="border-b border-slate-800 pb-2.5 flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-amber-400 font-extrabold">SHAN STORE SETTING</p>
+                  <h4 class="text-sm font-extrabold text-white mt-0.5">iOS System Calibration</h4>
+                </div>
+                <span id="preview-profile-tag" class="px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold border border-cyan-400/30">
+                  SHAN PRO
+                </span>
+              </div>
+
+              <!-- Interactive Switchable Tabs Inside iPhone Screen -->
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-navy-950 border border-blue-500/25">
+                <button type="button" onclick="switchPhoneTab('TOUCH', this)" class="phone-tab py-1.5 px-2 rounded-lg text-[10px] font-bold bg-cyan-500 text-navy-950 transition cursor-pointer">
+                  Touch &amp; Assist
+                </button>
+                <button type="button" onclick="switchPhoneTab('SWITCH', this)" class="phone-tab py-1.5 px-2 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+                  Switch Ctrl
+                </button>
+                <button type="button" onclick="switchPhoneTab('DISPLAY', this)" class="phone-tab py-1.5 px-2 rounded-lg text-[10px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+                  Display &amp; Sys
+                </button>
+              </div>
+
+              <!-- Dynamic Phone Screen Body -->
+              <div id="iphone-preview-body" class="space-y-2.5 text-xs max-h-[430px] overflow-y-auto pr-0.5">
+                <!-- Populated dynamically -->
+              </div>
+
+              <!-- Fair Play Badge inside Phone -->
+              <div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+                <p class="text-[10px] font-extrabold text-emerald-300 tracking-wide">✓ SHAN STORE FAIR PLAY VERIFIED</p>
+                <p class="text-[9px] text-slate-400">Zero In-Game Settings • 100% Phone-Only</p>
+              </div>
+            </div>
+
+            <!-- Home Indicator Bar -->
+            <div class="w-28 h-1 bg-slate-600 rounded-full mx-auto mt-3.5"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-500/15 py-6 px-4 text-center text-xs text-slate-500 mt-10">
+    <p class="font-semibold text-slate-400">SHAN STORE SETTING • Ultra-Precision iOS Device-Only Settings Generator (iPhone 7 – 18 Pro Max)</p>
+    <p class="mt-1 text-[11px]">100% Fair Play • Zero In-Game Modifications • Direct Configuration File Export</p>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT ENGINE                          -->
+  <!-- ========================================== -->
+  <script>
+    // Complete iPhone Models Database (iPhone 7 through iPhone 18 Pro Max)
+    const IPHONE_MODELS = [
+      // Legacy Series (iPhone 7 - XS Max)
+      { id: 'ip7', name: 'iPhone 7', series: 'LEGACY', chip: 'A10 Fusion', hz: 60, touchHz: 120, screen: '4.7" Retina HD', notch: 'classic', ios: 'iOS 15.8' },
+      { id: 'ip7p', name: 'iPhone 7 Plus', series: 'LEGACY', chip: 'A10 Fusion', hz: 60, touchHz: 120, screen: '5.5" Retina HD', notch: 'classic', ios: 'iOS 15.8' },
+      { id: 'ip8', name: 'iPhone 8', series: 'LEGACY', chip: 'A11 Bionic', hz: 60, touchHz: 120, screen: '4.7" Retina HD', notch: 'classic', ios: 'iOS 16.7' },
+      { id: 'ip8p', name: 'iPhone 8 Plus', series: 'LEGACY', chip: 'A11 Bionic', hz: 60, touchHz: 120, screen: '5.5" Retina HD', notch: 'classic', ios: 'iOS 16.7' },
+      { id: 'ipx', name: 'iPhone X', series: 'LEGACY', chip: 'A11 Bionic', hz: 60, touchHz: 120, screen: '5.8" Super Retina', notch: 'notch', ios: 'iOS 16.7' },
+      { id: 'ipxr', name: 'iPhone XR', series: 'LEGACY', chip: 'A12 Bionic', hz: 60, touchHz: 120, screen: '6.1" Liquid Retina', notch: 'notch', ios: 'iOS 18' },
+      { id: 'ipxs', name: 'iPhone XS', series: 'LEGACY', chip: 'A12 Bionic', hz: 60, touchHz: 120, screen: '5.8" Super Retina', notch: 'notch', ios: 'iOS 18' },
+      { id: 'ipxsm', name: 'iPhone XS Max', series: 'LEGACY', chip: 'A12 Bionic', hz: 60, touchHz: 120, screen: '6.5" Super Retina', notch: 'notch', ios: 'iOS 18' },
+
+      // 11 - 13 Series
+      { id: 'ip11', name: 'iPhone 11', series: '11_13', chip: 'A13 Bionic', hz: 60, touchHz: 120, screen: '6.1" Liquid Retina', notch: 'notch', ios: 'iOS 18 / 19' },
+      { id: 'ip11p', name: 'iPhone 11 Pro', series: '11_13', chip: 'A13 Bionic', hz: 60, touchHz: 120, screen: '5.8" Super Retina XDR', notch: 'notch', ios: 'iOS 18 / 19' },
+      { id: 'ip11pm', name: 'iPhone 11 Pro Max', series: '11_13', chip: 'A13 Bionic', hz: 60, touchHz: 120, screen: '6.5" Super Retina XDR', notch: 'notch', ios: 'iOS 18 / 19' },
+      { id: 'ipse2', name: 'iPhone SE (2nd Gen)', series: '11_13', chip: 'A13 Bionic', hz: 60, touchHz: 120, screen: '4.7" Retina HD', notch: 'classic', ios: 'iOS 18 / 19' },
+      { id: 'ipse3', name: 'iPhone SE (3rd Gen)', series: '11_13', chip: 'A15 Bionic', hz: 60, touchHz: 120, screen: '4.7" Retina HD', notch: 'classic', ios: 'iOS 19' },
+      { id: 'ip12m', name: 'iPhone 12 mini', series: '11_13', chip: 'A14 Bionic', hz: 60, touchHz: 120, screen: '5.4" Super Retina XDR', notch: 'notch', ios: 'iOS 19' },
+      { id: 'ip12', name: 'iPhone 12', series: '11_13', chip: 'A14 Bionic', hz: 60, touchHz: 120, screen: '6.1" Super Retina XDR', notch: 'notch', ios: 'iOS 19' },
+      { id: 'ip12p', name: 'iPhone 12 Pro', series: '11_13', chip: 'A14 Bionic', hz: 60, touchHz: 120, screen: '6.1" Super Retina XDR', notch: 'notch', ios: 'iOS 19' },
+      { id: 'ip12pm', name: 'iPhone 12 Pro Max', series: '11_13', chip: 'A14 Bionic', hz: 60, touchHz: 120, screen: '6.7" Super Retina XDR', notch: 'notch', ios: 'iOS 19' },
+      { id: 'ip13m', name: 'iPhone 13 mini', series: '11_13', chip: 'A15 Bionic', hz: 60, touchHz: 120, screen: '5.4" Super Retina XDR', notch: 'notch', ios: 'iOS 19' },
+      { id: 'ip13', name: 'iPhone 13', series: '11_13', chip: 'A15 Bionic', hz: 60, touchHz: 120, screen: '6.1" Super Retina XDR', notch: 'notch', ios: 'iOS 19' },
+      { id: 'ip13p', name: 'iPhone 13 Pro', series: '11_13', chip: 'A15 Bionic (5-Core GPU)', hz: 120, touchHz: 240, screen: '6.1" ProMotion XDR', notch: 'notch', ios: 'iOS 19' },
+      { id: 'ip13pm', name: 'iPhone 13 Pro Max', series: '11_13', chip: 'A15 Bionic (5-Core GPU)', hz: 120, touchHz: 240, screen: '6.7" ProMotion XDR', notch: 'notch', ios: 'iOS 19' },
+
+      // 14 - 16 Series
+      { id: 'ip14', name: 'iPhone 14', series: '14_16', chip: 'A15 Bionic', hz: 60, touchHz: 120, screen: '6.1" Super Retina XDR', notch: 'notch', ios: 'iOS 19 / 20' },
+      { id: 'ip14plus', name: 'iPhone 14 Plus', series: '14_16', chip: 'A15 Bionic', hz: 60, touchHz: 120, screen: '6.7" Super Retina XDR', notch: 'notch', ios: 'iOS 19 / 20' },
+      { id: 'ip14p', name: 'iPhone 14 Pro', series: '14_16', chip: 'A16 Bionic', hz: 120, touchHz: 240, screen: '6.1" ProMotion XDR', notch: 'island', ios: 'iOS 19 / 20' },
+      { id: 'ip14pm', name: 'iPhone 14 Pro Max', series: '14_16', chip: 'A16 Bionic', hz: 120, touchHz: 240, screen: '6.7" ProMotion XDR', notch: 'island', ios: 'iOS 19 / 20' },
+      { id: 'ip15', name: 'iPhone 15', series: '14_16', chip: 'A16 Bionic', hz: 60, touchHz: 120, screen: '6.1" Super Retina XDR', notch: 'island', ios: 'iOS 19 / 20' },
+      { id: 'ip15plus', name: 'iPhone 15 Plus', series: '14_16', chip: 'A16 Bionic', hz: 60, touchHz: 120, screen: '6.7" Super Retina XDR', notch: 'island', ios: 'iOS 19 / 20' },
+      { id: 'ip15p', name: 'iPhone 15 Pro', series: '14_16', chip: 'A17 Pro', hz: 120, touchHz: 240, screen: '6.1" ProMotion XDR', notch: 'island', ios: 'iOS 19 / 20' },
+      { id: 'ip15pm', name: 'iPhone 15 Pro Max', series: '14_16', chip: 'A17 Pro', hz: 120, touchHz: 240, screen: '6.7" ProMotion XDR', notch: 'island', ios: 'iOS 19 / 20' },
+      { id: 'ip16', name: 'iPhone 16', series: '14_16', chip: 'A18 Chip', hz: 60, touchHz: 120, screen: '6.1" Super Retina XDR', notch: 'island', ios: 'iOS 20' },
+      { id: 'ip16plus', name: 'iPhone 16 Plus', series: '14_16', chip: 'A18 Chip', hz: 60, touchHz: 120, screen: '6.7" Super Retina XDR', notch: 'island', ios: 'iOS 20' },
+      { id: 'ip16p', name: 'iPhone 16 Pro', series: '14_16', chip: 'A18 Pro', hz: 120, touchHz: 240, screen: '6.3" ProMotion XDR', notch: 'island', ios: 'iOS 20' },
+      { id: 'ip16pm', name: 'iPhone 16 Pro Max', series: '14_16', chip: 'A18 Pro', hz: 120, touchHz: 240, screen: '6.9" ProMotion XDR', notch: 'island', ios: 'iOS 20' },
+
+      // 17 - 18 Pro Max Series
+      { id: 'ip17', name: 'iPhone 17', series: '17_18', chip: 'A19 Chip', hz: 120, touchHz: 240, screen: '6.3" ProMotion XDR', notch: 'island', ios: 'iOS 20' },
+      { id: 'ip17air', name: 'iPhone 17 Air', series: '17_18', chip: 'A19 Chip', hz: 120, touchHz: 240, screen: '6.6" ProMotion XDR', notch: 'island', ios: 'iOS 20' },
+      { id: 'ip17p', name: 'iPhone 17 Pro', series: '17_18', chip: 'A19 Pro', hz: 120, touchHz: 240, screen: '6.3" ProMotion XDR', notch: 'island', ios: 'iOS 20' },
+      { id: 'ip17pm', name: 'iPhone 17 Pro Max', series: '17_18', chip: 'A19 Pro', hz: 120, touchHz: 240, screen: '6.9" ProMotion XDR', notch: 'island', ios: 'iOS 20' },
+      { id: 'ip18', name: 'iPhone 18', series: '17_18', chip: 'A20 Chip', hz: 120, touchHz: 240, screen: '6.3" ProMotion XDR', notch: 'island', ios: 'iOS 20.2' },
+      { id: 'ip18air', name: 'iPhone 18 Air', series: '17_18', chip: 'A20 Chip', hz: 120, touchHz: 240, screen: '6.6" ProMotion XDR', notch: 'island', ios: 'iOS 20.2' },
+      { id: 'ip18p', name: 'iPhone 18 Pro', series: '17_18', chip: 'A20 Pro (2nm)', hz: 120, touchHz: 300, screen: '6.3" ProMotion XDR', notch: 'island', ios: 'iOS 20.2' },
+      { id: 'ip18pm', name: 'iPhone 18 Pro Max', series: '17_18', chip: 'A20 Pro (2nm)', hz: 120, touchHz: 300, screen: '6.9" ProMotion XDR', notch: 'island', ios: 'iOS 20.2' }
+    ];
+
+    let activeSeries = 'ALL';
+    let activeCategoryFilter = 'ALL';
+    let activePhoneTab = 'TOUCH';
+    let currentGeneratedSettings = [];
+    let currentSelectedModel = IPHONE_MODELS[IPHONE_MODELS.length - 1];
+
+    // Filter series pills
+    function filterSeries(series, btnEl) {
+      activeSeries = series;
+      document.querySelectorAll('.series-pill').forEach(btn => {
+        btn.classList.remove('bg-cyan-400', 'text-navy-950', 'font-bold');
+        btn.classList.add('bg-navy-950/90', 'text-slate-300', 'font-semibold');
+      });
+      btnEl.classList.remove('bg-navy-950/90', 'text-slate-300', 'font-semibold');
+      btnEl.classList.add('bg-cyan-400', 'text-navy-950', 'font-bold');
+
+      document.getElementById('model-search').value = '';
+      populateiPhoneDropdown(series, '');
+      generateShanStoreSettings();
+    }
+
+    // Search filter handler
+    function handleSearchModel(query) {
+      populateiPhoneDropdown(activeSeries, query.trim().toLowerCase());
+      generateShanStoreSettings();
+    }
+
+    // Populate Dropdown Options
+    function populateiPhoneDropdown(series, searchQuery) {
+      const select = document.getElementById('iphone-model-select');
+      const previousVal = select.value;
+      select.innerHTML = '';
+
+      let filtered = series === 'ALL'
+        ? IPHONE_MODELS
+        : IPHONE_MODELS.filter(m => m.series === series);
+
+      if (searchQuery) {
+        filtered = filtered.filter(m =>
+          m.name.toLowerCase().includes(searchQuery) ||
+          m.chip.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      if (filtered.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = 'ip18pm';
+        opt.textContent = 'No match — Showing iPhone 18 Pro Max';
+        select.appendChild(opt);
+        return;
+      }
+
+      filtered.forEach(model => {
+        const opt = document.createElement('option');
+        opt.value = model.id;
+        opt.textContent = `${model.name} (${model.chip})`;
+        select.appendChild(opt);
+      });
+
+      if (filtered.some(m => m.id === previousVal)) {
+        select.value = previousVal;
+      } else if (series === 'ALL' && !searchQuery) {
+        select.value = 'ip18pm';
+      }
+    }
+
+    // Generate Ultra-Detailed Device-Only iOS Settings for SHAN STORE SETTING
+    function generateShanStoreSettings() {
+      const modelId = document.getElementById('iphone-model-select').value;
+      const mode = document.getElementById('optimization-profile').value;
+      const model = IPHONE_MODELS.find(m => m.id === modelId) || IPHONE_MODELS[IPHONE_MODELS.length - 1];
+      currentSelectedModel = model;
+
+      // Update Hardware Telemetry Badges
+      document.getElementById('spec-chip').textContent = model.chip;
+      document.getElementById('spec-hz').textContent = model.hz === 120 ? '120Hz ProMotion' : '60Hz Retina';
+      document.getElementById('spec-touch').textContent = `${model.touchHz}Hz Native`;
+      document.getElementById('spec-screen').textContent = model.screen;
+
+      // Update iPhone Preview Header
+      document.getElementById('preview-model-pill').textContent = model.name;
+      document.getElementById('preview-ios-ver').textContent = model.ios;
+
+      const modeBadges = {
+        shan_ultra: 'SHAN ULTRA',
+        zero_delay: 'ZERO DELAY',
+        thermal_shield: 'COOL SHIELD',
+        esports_stable: 'STABLE FPS'
+      };
+      document.getElementById('preview-profile-tag').textContent = modeBadges[mode] || 'SHAN PRO';
+
+      // Adjust Top Notch / Dynamic Island Graphic
+      const notchEl = document.getElementById('iphone-notch');
+      if (model.notch === 'island') {
+        notchEl.className = 'w-28 h-6 bg-black rounded-full mx-auto mb-3 flex items-center justify-end px-2.5 border border-slate-800 transition-all';
+      } else if (model.notch === 'notch') {
+        notchEl.className = 'w-36 h-5 bg-black rounded-b-2xl mx-auto -mt-3.5 mb-3 flex items-center justify-center border-b border-x border-slate-800 transition-all';
+      } else {
+        notchEl.className = 'w-14 h-1.5 bg-slate-800 rounded-full mx-auto mb-3 transition-all';
+      }
+
+      // Precision Screen-Size & Refresh-Rate Calibration Formula
+      const screenInches = parseFloat(model.screen) || 6.1;
+      const isPro120 = model.hz === 120;
+      const isLegacy = model.series === 'LEGACY';
+
+      // Calibrated numeric values per screen size & Hz
+      let trackingPct = screenInches >= 6.7 ? 94 : (screenInches >= 6.1 ? 91 : 88);
+      if (mode === 'zero_delay') trackingPct = Math.min(98, trackingPct + 3);
+      if (mode === 'thermal_shield') trackingPct = Math.max(85, trackingPct - 3);
+
+      const holdDuration = mode === 'zero_delay' ? '0.10s (Minimum)' : (isLegacy ? '0.15s' : '0.10s');
+      const ignoreRepeat = '0.10s (Off / Minimum)';
+      const tapAssistance = 'Use Initial Touch Location';
+      const cursorSpeed = isPro120
+        ? (mode === 'zero_delay' ? '120 (Max ProMotion)' : '116 (Refined Pro)')
+        : (mode === 'zero_delay' ? '112 (Fast 60Hz)' : '106 (Precise 60Hz)');
+      const scanningStyle = isPro120 ? 'Refined (120Hz Calibrated)' : 'Single / Precise (60Hz)';
+      const autoScanTime = isPro120 ? '0.05s' : '0.08s';
+      const pointerScrollSpeed = isPro120 ? '92%' : '86%';
+      const idleOpacity = '15% (Minimum)';
+
+      const limitFrameRateVal = isPro120
+        ? (mode === 'thermal_shield' ? 'ON (Cap 60Hz to Prevent Heat)' : 'OFF (Unlock Full 120Hz ProMotion)')
+        : 'N/A (Native 60Hz Panel)';
+
+      currentGeneratedSettings = [
+        // CATEGORY: TOUCH & ASSISTIVE (6 Settings)
+        {
+          category: 'TOUCH',
+          path: 'Settings > Accessibility > Touch > Haptic Touch',
+          title: 'Haptic Touch Duration',
+          value: 'Fast',
+          sliderPct: 95,
+          toggle: true,
+          desc: 'Triggers long-press and screen gestures at the fastest iOS system interval.'
+        },
+        {
+          category: 'TOUCH',
+          path: 'Settings > Accessibility > Touch > Touch Accommodations',
+          title: 'Touch Accommodations & Hold Duration',
+          value: `ON • Hold: ${holdDuration}`,
+          sliderPct: 90,
+          toggle: true,
+          desc: `Calibrated for ${model.touchHz}Hz digitizer to prevent micro-stutter on fast swipes.`
+        },
+        {
+          category: 'TOUCH',
+          path: 'Settings > Accessibility > Touch > Touch Accommodations',
+          title: 'Tap Assistance & Ignore Repeat',
+          value: `${tapAssistance} • ${ignoreRepeat}`,
+          sliderPct: 88,
+          toggle: true,
+          desc: 'Registers the exact initial finger contact point without touch drift.'
+        },
+        {
+          category: 'TOUCH',
+          path: 'Settings > Accessibility > Touch > AssistiveTouch',
+          title: 'AssistiveTouch Tracking Sensitivity',
+          value: `${trackingPct}% (Calibrated for ${screenInches}")`,
+          sliderPct: trackingPct,
+          toggle: true,
+          desc: `Precision-tuned for ${model.screen} aspect ratio and pixel density.`
+        },
+        {
+          category: 'TOUCH',
+          path: 'Settings > Accessibility > Touch > AssistiveTouch',
+          title: 'Idle Opacity & Mouse Keys',
+          value: `Idle Opacity: ${idleOpacity} • Mouse Keys: OFF`,
+          sliderPct: 15,
+          toggle: false,
+          desc: 'Keeps floating AssistiveTouch unobtrusive while maximizing touch polling.'
+        },
+        {
+          category: 'TOUCH',
+          path: 'Settings > Accessibility > Pointer Control',
+          title: 'Pointer Scrolling Speed & Size',
+          value: `Scroll Speed: ${pointerScrollSpeed} • Size: Min`,
+          sliderPct: parseInt(pointerScrollSpeed),
+          toggle: true,
+          desc: `Smooths linear finger glide across ${model.chip} display controller.`
+        },
+
+        // CATEGORY: SWITCH CONTROL (4 Settings)
+        {
+          category: 'SWITCH',
+          path: 'Settings > Accessibility > Switch Control',
+          title: 'Scanning Style & Auto Scanning Time',
+          value: `Auto Scanning • Time: ${autoScanTime}`,
+          sliderPct: 92,
+          toggle: true,
+          desc: 'Optimizes iOS accessibility input polling loop cadence.'
+        },
+        {
+          category: 'SWITCH',
+          path: 'Settings > Accessibility > Switch Control > Loops',
+          title: 'Switch Control Loops',
+          value: '10 (Maximum Precision)',
+          sliderPct: 100,
+          toggle: true,
+          desc: 'Prevents premature input cycle resets during sustained screen contact.'
+        },
+        {
+          category: 'SWITCH',
+          path: 'Settings > Accessibility > Switch Control > Moving Cursor',
+          title: 'Selection Mode & Cursor Speed',
+          value: `${scanningStyle} • Speed: ${cursorSpeed}`,
+          sliderPct: isPro120 ? 96 : 88,
+          toggle: true,
+          desc: `Matched specifically to ${model.hz}Hz refresh cadence (${model.name}).`
+        },
+        {
+          category: 'SWITCH',
+          path: 'Settings > Accessibility > Touch > Back Tap',
+          title: 'Back Tap Accidental Trigger Guard',
+          value: 'Double Tap: None • Triple Tap: None',
+          sliderPct: 0,
+          toggle: false,
+          desc: 'Eliminates rear accelerometer false triggers during intense grip.'
+        },
+
+        // CATEGORY: DISPLAY & SYSTEM (5 Settings)
+        {
+          category: 'DISPLAY',
+          path: 'Settings > Accessibility > Motion',
+          title: 'Limit Frame Rate & Reduce Motion',
+          value: `${limitFrameRateVal} • Reduce Motion: OFF`,
+          sliderPct: isPro120 ? 100 : 60,
+          toggle: isPro120 && mode !== 'thermal_shield',
+          desc: 'Preserves native GPU frame pacing and smooth screen transitions.'
+        },
+        {
+          category: 'DISPLAY',
+          path: 'Settings > Display & Brightness',
+          title: 'True Tone, Night Shift & Display Zoom',
+          value: 'True Tone: OFF • Night Shift: OFF • Zoom: Default',
+          sliderPct: 85,
+          toggle: false,
+          desc: 'Prevents ambient light sensor GPU color-shift spikes and keeps native resolution.'
+        },
+        {
+          category: 'DISPLAY',
+          path: 'Settings > Battery',
+          title: 'Low Power Mode & Thermal Pacing',
+          value: 'Low Power Mode: OFF (Full CPU/GPU Clocks)',
+          sliderPct: 100,
+          toggle: false,
+          desc: `Unlocks full ${model.chip} performance cores without artificial throttling.`
+        },
+        {
+          category: 'DISPLAY',
+          path: 'Settings > General > Background App Refresh',
+          title: 'Background App Refresh Isolation',
+          value: 'OFF (Zero Background RAM/Network Drain)',
+          sliderPct: 0,
+          toggle: false,
+          desc: 'Stops background apps from consuming RAM or causing ping spikes.'
+        },
+        {
+          category: 'DISPLAY',
+          path: 'Control Center / iOS Game Mode & Network',
+          title: 'iOS Game Mode & Low-Latency DNS',
+          value: 'Game Mode: ON • DNS: 1.1.1.1 / 1.0.0.1',
+          sliderPct: 95,
+          toggle: true,
+          desc: 'Prioritizes wireless packets and Bluetooth audio latency at the OS level.'
+        }
+      ];
+
+      renderSettingsBreakdown();
+      renderPhonePreview();
+      updateFilePreviewBox();
+    }
+
+    // Filter Category Tabs in Step 3
+    function filterSettingsCategory(cat, btnEl) {
+      activeCategoryFilter = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white', 'font-bold');
+        btn.classList.add('bg-navy-950/90', 'text-slate-300', 'font-semibold');
+      });
+      btnEl.classList.remove('bg-navy-950/90', 'text-slate-300', 'font-semibold');
+      btnEl.classList.add('bg-blue-600', 'text-white', 'font-bold');
+
+      renderSettingsBreakdown();
+    }
+
+    // Render Step 3 Detailed Settings List
+    function renderSettingsBreakdown() {
+      const container = document.getElementById('generated-settings-list');
+      const items = activeCategoryFilter === 'ALL'
+        ? currentGeneratedSettings
+        : currentGeneratedSettings.filter(item => item.category === activeCategoryFilter);
+
+      const catBadgeColors = {
+        TOUCH: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+        SWITCH: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+        DISPLAY: 'bg-blue-500/15 text-blue-300 border-blue-400/30'
+      };
+
+      container.innerHTML = items.map(item => `
+        <div class="p-4 rounded-2xl bg-navy-950/90 border border-blue-500/20 hover:border-cyan-400/45 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[9px] font-mono font-bold border ${catBadgeColors[item.category]}">${item.category}</span>
+              <p class="text-[11px] font-mono text-cyan-400">${item.path}</p>
+            </div>
+            <h4 class="text-sm font-bold text-white">${item.title}</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="shrink-0">
+            <span class="inline-block px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-600/15 border border-cyan-400/35 text-cyan-200 font-mono text-xs font-bold">
+              ${item.value}
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Switch Tabs Inside the Live iPhone Preview Screen
+    function switchPhoneTab(tab, btnEl) {
+      activePhoneTab = tab;
+      document.querySelectorAll('.phone-tab').forEach(btn => {
+        btn.classList.remove('bg-cyan-500', 'text-navy-950', 'font-bold');
+        btn.classList.add('text-slate-400', 'font-semibold');
+      });
+      btnEl.classList.remove('text-slate-400', 'font-semibold');
+      btnEl.classList.add('bg-cyan-500', 'text-navy-950', 'font-bold');
+
+      renderPhonePreview();
+    }
+
+    // Render Interactive iPhone Screen Content
+    function renderPhonePreview() {
+      const previewBody = document.getElementById('iphone-preview-body');
+      const items = currentGeneratedSettings.filter(item => item.category === activePhoneTab);
+
+      previewBody.innerHTML = items.map(item => `
+        <div class="p-3 rounded-2xl bg-navy-950/95 border border-slate-800 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-100 leading-snug">${item.title}</p>
+              <p class="text-[10px] font-mono text-cyan-400 mt-0.5 leading-snug">${item.value}</p>
+            </div>
+            <div class="w-9 h-5 rounded-full p-0.5 shrink-0 flex items-center transition-colors ${item.toggle ? 'bg-emerald-500 justify-end' : 'bg-slate-700 justify-start'}">
+              <div class="w-4 h-4 rounded-full bg-white shadow"></div>
+            </div>
+          </div>
+          ${item.sliderPct > 0 ? `
+            <div class="w-full h-1.5 rounded-full ios-slider-track" style="--val: ${item.sliderPct}%"></div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Build Cleanly Formatted SHAN STORE SETTING .TXT Config File
+    function buildShanStoreConfigText() {
+      const modeSelect = document.getElementById('optimization-profile');
+      const modeLabel = modeSelect.options[modeSelect.selectedIndex].text;
+      const m = currentSelectedModel;
+
+      let out = `====================================================================\n`;
+      out += `   ★ SHAN STORE SETTING — OFFICIAL iOS DEVICE-ONLY CONFIG FILE ★\n`;
+      out += `====================================================================\n`;
+      out += `DEVICE MODEL       : ${m.name}\n`;
+      out += `CHIPSET            : ${m.chip}\n`;
+      out += `DISPLAY PANEL      : ${m.screen} (${m.hz}Hz)\n`;
+      out += `TOUCH DIGITIZER    : ${m.touchHz}Hz Native Sampling\n`;
+      out += `CALIBRATION MODE   : ${modeLabel}\n`;
+      out += `FAIR PLAY POLICY   : 100% SAFE — ZERO IN-GAME SETTINGS MODIFIED\n`;
+      out += `--------------------------------------------------------------------\n\n`;
+
+      const sections = [
+        { key: 'TOUCH', label: 'PART 1: TOUCH & ASSISTIVETOUCH CALIBRATION' },
+        { key: 'SWITCH', label: 'PART 2: SWITCH CONTROL & CURSOR TUNING' },
+        { key: 'DISPLAY', label: 'PART 3: DISPLAY, THERMAL & SYSTEM OPTIMIZATION' }
+      ];
+
+      sections.forEach(sec => {
+        out += `>>> ${sec.label} <<<\n`;
+        out += `--------------------------------------------------------------------\n`;
+        currentGeneratedSettings
+          .filter(s => s.category === sec.key)
+          .forEach((s, idx) => {
+            out += `${idx + 1}. ${s.title}\n`;
+            out += `   • iOS Path : ${s.path}\n`;
+            out += `   • Value    : ${s.value}\n`;
+            out += `   • Effect   : ${s.desc}\n\n`;
+          });
+      });
+
+      out += `====================================================================\n`;
+      out += `Generated by SHAN STORE SETTING • Apply in iPhone Settings App Only\n`;
+      out += `====================================================================\n`;
+      return out;
+    }
+
+    // Build Valid Apple iOS .mobileconfig XML Profile with DNS & System Metadata
+    function buildAppleMobileConfigXML() {
+      const m = currentSelectedModel;
+      const modeSelect = document.getElementById('optimization-profile');
+      const modeLabel = modeSelect.options[modeSelect.selectedIndex].text;
+      const cleanName = m.name.replace(/[^a-zA-Z0-9]/g, '');
+
+      const summaryLines = currentGeneratedSettings
+        .map((s, i) => `${i + 1}. ${s.title}: ${s.value}`)
+        .join(' | ');
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key>
+        <string>HTTPS</string>
+        <key>ServerAddresses</key>
+        <array>
+          <string>1.1.1.1</string>
+          <string>1.0.0.1</string>
+        </array>
+        <key>ServerURL</key>
+        <string>https://cloudflare-dns.com/dns-query</string>
+      </dict>
+      <key>PayloadDescription</key>
+      <string>SHAN STORE SETTING Low-Latency Encrypted DNS (1.1.1.1) for ${m.name}</string>
+      <key>PayloadDisplayName</key>
+      <string>SHAN STORE Low-Latency DNS</string>
+      <key>PayloadIdentifier</key>
+      <string>com.shanstore.setting.${cleanName.toLowerCase()}.dns</string>
+      <key>PayloadType</key>
+      <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key>
+      <string>9A8B7C6D-5E4F-4321-8765-1234567890AB</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+    </dict>
+    <dict>
+      <key>FullScreen</key>
+      <true/>
+      <key>Label</key>
+      <string>SHAN STORE (${m.name})</string>
+      <key>PayloadDescription</key>
+      <string>Quick Shortcut to iOS Accessibility Settings — ${modeLabel}</string>
+      <key>PayloadDisplayName</key>
+      <string>SHAN STORE Accessibility Shortcut</string>
+      <key>PayloadIdentifier</key>
+      <string>com.shanstore.setting.${cleanName.toLowerCase()}.webclip</string>
+      <key>PayloadType</key>
+      <string>com.apple.webClip.managed</string>
+      <key>PayloadUUID</key>
+      <string>A1B2C3D4-E5F6-4789-9012-3456789ABCDE</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>URL</key>
+      <string>App-Prefs:root=ACCESSIBILITY</string>
+    </dict>
+  </array>
+  <key>PayloadDescription</key>
+  <string>SHAN STORE SETTING (${m.name} | ${m.chip} | ${m.hz}Hz | ${m.touchHz}Hz Touch) — 100% Fair Play Device-Only Calibration: ${summaryLines}</string>
+  <key>PayloadDisplayName</key>
+  <string>SHAN STORE SETTING — ${m.name}</string>
+  <key>PayloadIdentifier</key>
+  <string>com.shanstore.setting.${cleanName.toLowerCase()}.profile</string>
+  <key>PayloadOrganization</key>
+  <string>SHAN STORE SETTING</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>F1E2D3C4-B5A6-4987-8123-456789ABCDEF</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>`;
+    }
+
+    // Update File Preview Box
+    function updateFilePreviewBox() {
+      const cleanModelName = currentSelectedModel.name.replace(/\s+/g, '_');
+      document.getElementById('preview-filename').textContent = `SHAN_STORE_${cleanModelName}_iOS_Settings.txt`;
+      document.getElementById('raw-file-preview').textContent = buildShanStoreConfigText();
+    }
+
+    // Download Settings File (.txt or .mobileconfig)
+    function downloadSettingsFile(format) {
+      const cleanModelName = currentSelectedModel.name.replace(/\s+/g, '_');
+      let content = '';
+      let filename = '';
+      let mimeType = '';
+
+      if (format === 'mobileconfig') {
+        content = buildAppleMobileConfigXML();
+        filename = `SHAN_STORE_${cleanModelName}_Optimize.mobileconfig`;
+        mimeType = 'application/x-apple-aspen-config';
+      } else {
+        content = buildShanStoreConfigText();
+        filename = `SHAN_STORE_${cleanModelName}_iOS_Settings.txt`;
+        mimeType = 'text/plain;charset=utf-8';
+      }
+
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Downloaded ${filename} successfully!`, 'success');
+    }
+
+    // Copy Settings to Clipboard
+    function copySettingsText() {
+      const text = buildShanStoreConfigText();
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('SHAN STORE Settings copied to clipboard!', 'success');
+      } catch (e) {
+        showToast('Unable to copy text.', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function scrollToExport() {
+      document.getElementById('export-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Toast Notification Helper
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-400/50 text-rose-200',
+        info: 'bg-navy-900/95 border-cyan-400/50 text-cyan-200'
+      };
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md shadow-xl text-xs font-bold flex items-center justify-between gap-3 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>★ ${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      populateiPhoneDropdown('ALL', '');
+      generateShanStoreSettings();
+    });
+  </script>
+</body>
+</html>
